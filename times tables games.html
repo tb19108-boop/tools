@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>太空冒險九九乘法表 🚀</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 圓潤適合低年級閱讀的字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f172a;
+      --bg-indigo: #1e1b4b;
+      --bg-purple: #312e81;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #312e81 0%, #1e1b4b 45%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* 閃爍星空背景 */
+    .stars-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle var(--duration, 3s) infinite ease-in-out;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* 浮動動畫 */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    /* 答錯輕微震動 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* 答對彈跳 */
+    @keyframes popIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* 寶箱晃動 */
+    @keyframes chestBounce {
+      0%, 100% { transform: scale(1) rotate(0); }
+      25% { transform: scale(1.1) rotate(-6deg); }
+      50% { transform: scale(1.15) rotate(6deg); }
+      75% { transform: scale(1.05) rotate(-3deg); }
+    }
+    .animate-chest {
+      animation: chestBounce 0.9s ease-in-out infinite;
+    }
+
+    /* 玻璃擬態卡片 */
+    .space-card {
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 立體遊戲按鈕 */
+    .game-btn {
+      transition: all 0.12s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+    }
+    .game-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    /* 數字鍵盤按鈕 */
+    .keypad-btn {
+      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      border: 2px solid #475569;
+      box-shadow: 0 4px 0 #0f172a;
+      transition: all 0.08s ease;
+    }
+    .keypad-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0f172a;
+      background: #475569;
+    }
+
+    .keypad-submit {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      border: 2px solid #86efac;
+      box-shadow: 0 4px 0 #14532d;
+    }
+    .keypad-submit:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #14532d;
+    }
+
+    .keypad-clear {
+      background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+      border: 2px solid #fdba74;
+      box-shadow: 0 4px 0 #7c2d12;
+    }
+    .keypad-clear:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7c2d12;
+    }
+
+    /* 慶祝彩紙 */
+    .confetti {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 100;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="relative flex flex-col min-h-screen">
+
+  <!-- 動態星空背景 -->
+  <div id="starsBg" class="stars-container"></div>
+
+  <!-- 頂部導覽列 -->
+  <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <button id="homeBtn" onclick="goHome()" class="hidden game-btn bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-3.5 py-2 rounded-2xl border-2 border-indigo-400 flex items-center gap-1.5 text-sm sm:text-base">
+        <span>🏠</span>
+        <span class="hidden sm:inline">回首頁</span>
+      </button>
+      <div class="flex items-center gap-2 bg-slate-800/80 border-2 border-amber-400/60 px-3.5 py-1.5 rounded-2xl shadow-lg">
+        <span class="text-xl">⭐</span>
+        <span id="totalStarsDisplay" class="font-bold text-amber-300 text-base sm:text-lg">0</span>
+      </div>
+      <div class="flex items-center gap-2 bg-slate-800/80 border-2 border-purple-400/60 px-3.5 py-1.5 rounded-2xl shadow-lg">
+        <span class="text-xl">🏅</span>
+        <span id="totalBadgesDisplay" class="font-bold text-purple-200 text-base sm:text-lg">0</span>
+      </div>
+    </div>
+
+    <button id="soundToggleBtn" onclick="toggleSound()" class="game-btn bg-slate-700 hover:bg-slate-600 border-2 border-slate-400 text-white px-3.5 py-2 rounded-2xl text-lg flex items-center gap-1.5" title="切換音效">
+      <span id="soundIcon">🔊</span>
+      <span id="soundText" class="text-sm font-bold hidden sm:inline">音效開</span>
+    </button>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- ==================== 1. 首頁畫面 ==================== -->
+    <section id="view-home" class="w-full space-y-6 animate-pop">
+      <div class="text-center space-y-2 py-2">
+        <div class="inline-block text-6xl sm:text-7xl animate-float mb-1">🚀</div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-sky-300 drop-shadow-md">
+          太空冒險九九乘法表
+        </h1>
+        <p class="text-indigo-200 text-base sm:text-lg font-medium">
+          駕駛你的小火箭，一起去收集宇宙寶藏吧！
+        </p>
+      </div>
+
+      <!-- 四大功能入口卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 冒險闖關模式 -->
+        <button onclick="openView('adventure')" class="space-card game-btn rounded-3xl p-5 text-left hover:border-amber-400 transition group flex items-center gap-4 border-amber-400/40 bg-gradient-to-br from-indigo-900/80 to-purple-900/80">
+          <div class="text-5xl sm:text-6xl group-hover:scale-110 transition">🪐</div>
+          <div>
+            <h2 class="text-2xl font-black text-amber-300">冒險闖關模式</h2>
+            <p class="text-indigo-100 text-sm sm:text-base mt-1">從 2、5 開始，一路打敗大魔王！</p>
+            <div id="homeAdventureProgress" class="text-xs font-bold text-emerald-300 mt-2">已解鎖：第 1 關</div>
+          </div>
+        </button>
+
+        <!-- 自由練習區 -->
+        <button onclick="openView('practice')" class="space-card game-btn rounded-3xl p-5 text-left hover:border-sky-400 transition group flex items-center gap-4 border-sky-400/40 bg-gradient-to-br from-slate-800/80 to-sky-900/70">
+          <div class="text-5xl sm:text-6xl group-hover:scale-110 transition">🎯</div>
+          <div>
+            <h2 class="text-2xl font-black text-sky-300">自由練習區</h2>
+            <p class="text-sky-100 text-sm sm:text-base mt-1">自己挑選想練習的乘法數字！</p>
+            <div class="text-xs font-bold text-sky-300 mt-2">可複選 2 ～ 9</div>
+          </div>
+        </button>
+
+        <!-- 太空維修站（錯題複習） -->
+        <button onclick="openRepairStation()" class="space-card game-btn rounded-3xl p-5 text-left hover:border-rose-400 transition group flex items-center gap-4 border-rose-400/40 bg-gradient-to-br from-slate-800/80 to-rose-900/60">
+          <div class="text-5xl sm:text-6xl group-hover:scale-110 transition">🔧</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <h2 class="text-2xl font-black text-rose-300">太空維修站</h2>
+              <span id="repairCountBadge" class="bg-rose-500 text-white text-sm font-black px-2.5 py-0.5 rounded-full">0</span>
+            </div>
+            <p class="text-rose-100 text-sm sm:text-base mt-1">把答錯的小零件重新修好！</p>
+          </div>
+        </button>
+
+        <!-- 我的太空勳章館 -->
+        <button onclick="openBadgesView()" class="space-card game-btn rounded-3xl p-5 text-left hover:border-emerald-400 transition group flex items-center gap-4 border-emerald-400/40 bg-gradient-to-br from-slate-800/80 to-emerald-900/60">
+          <div class="text-5xl sm:text-6xl group-hover:scale-110 transition">🏆</div>
+          <div>
+            <h2 class="text-2xl font-black text-emerald-300">我的太空勳章館</h2>
+            <p class="text-emerald-100 text-sm sm:text-base mt-1">看看你收集到哪些厲害徽章！</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 冒險闖關選單 ==================== -->
+    <section id="view-adventure" class="hidden w-full space-y-5 animate-pop">
+      <div class="text-center">
+        <h2 class="text-3xl font-black text-amber-300">🪐 冒險闖關模式</h2>
+        <p class="text-indigo-200 mt-1">過關就能解鎖下一個星球喔！</p>
+      </div>
+      <div id="stagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS 動態產生關卡卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. 自由練習區設定 ==================== -->
+    <section id="view-practice" class="hidden w-full space-y-5 animate-pop">
+      <div class="space-card rounded-3xl p-6 max-w-xl mx-auto w-full space-y-6">
+        <div class="text-center">
+          <h2 class="text-3xl font-black text-sky-300">🎯 自由練習區</h2>
+          <p class="text-indigo-200 mt-1">點選你想練習的乘法表（可複選）</p>
+        </div>
+
+        <!-- 數字選擇 2~9 -->
+        <div class="grid grid-cols-4 gap-3" id="practiceNumbersGrid">
+          <!-- JS 產生 2~9 按鈕 -->
+        </div>
+
+        <div class="flex justify-center gap-3">
+          <button onclick="selectAllPractice(true)" class="bg-sky-700 hover:bg-sky-600 text-white text-sm font-bold px-4 py-1.5 rounded-xl">全部選取</button>
+          <button onclick="selectAllPractice(false)" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-bold px-4 py-1.5 rounded-xl">全部取消</button>
+        </div>
+
+        <!-- 前往挑戰設定 -->
+        <button onclick="confirmPracticeSelection()" class="w-full game-btn bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-black text-xl py-4 rounded-2xl border-2 border-sky-300">
+          下一步：選擇任務模式 🚀
+        </button>
+        <p id="practiceError" class="hidden text-center text-rose-300 font-bold text-sm">請至少選一個數字喔！</p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 任務模式設定（一般 / 極速） ==================== -->
+    <section id="view-setup" class="hidden w-full animate-pop">
+      <div class="space-card rounded-3xl p-6 max-w-xl mx-auto w-full space-y-6">
+        <div class="text-center">
+          <div id="setupIcon" class="text-5xl mb-2">🚀</div>
+          <h2 id="setupTitle" class="text-2xl sm:text-3xl font-black text-amber-300">準備出發！</h2>
+          <p id="setupDesc" class="text-indigo-200 mt-1">範圍：2 與 5 的乘法</p>
+        </div>
+
+        <!-- 選擇模式 -->
+        <div class="space-y-3">
+          <div class="text-sm font-bold text-slate-300 text-center">請選擇挑戰方式：</div>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="modeNormalBtn" onclick="selectChallengeMode('normal')" class="game-btn p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-600/30 text-left">
+              <div class="text-2xl mb-1">🌟</div>
+              <div class="font-black text-lg text-emerald-200">一般任務</div>
+              <div class="text-xs text-emerald-100/80">不限時，輕鬆練習</div>
+            </button>
+            <button id="modeSpeedBtn" onclick="selectChallengeMode('speed')" class="game-btn p-4 rounded-2xl border-2 border-slate-600 bg-slate-800/60 text-left">
+              <div class="text-2xl mb-1">⚡</div>
+              <div class="font-black text-lg text-amber-200">極速挑戰</div>
+              <div class="text-xs text-amber-100/80">限時 60 秒衝刺</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 一般任務：題數選擇 -->
+        <div id="questionCountBox" class="space-y-2">
+          <div class="text-sm font-bold text-slate-300 text-center">要挑戰幾題呢？</div>
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="selectQuestionCount(5)" data-qcount="5" class="qcount-btn game-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-600 bg-slate-800">5 題</button>
+            <button onclick="selectQuestionCount(10)" data-qcount="10" class="qcount-btn game-btn py-3 rounded-2xl font-black text-lg border-2 border-amber-400 bg-amber-500/30 text-amber-200">10 題</button>
+            <button onclick="selectQuestionCount(15)" data-qcount="15" class="qcount-btn game-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-600 bg-slate-800">15 題</button>
+          </div>
+        </div>
+
+        <!-- 開始按鈕 -->
+        <button onclick="startGame()" class="w-full game-btn bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-900 font-black text-2xl py-4 rounded-2xl border-2 border-yellow-200">
+          發射火箭！開始作答 🔥
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 遊戲作答畫面 ==================== -->
+    <section id="view-game" class="hidden w-full max-w-2xl mx-auto space-y-4">
+      <!-- 頂部狀態與火箭軌道 -->
+      <div class="space-card rounded-2xl p-3 sm:p-4 space-y-2">
+        <div class="flex items-center justify-between text-sm sm:text-base font-bold">
+          <span id="gameModeLabel" class="text-amber-300">一般任務</span>
+          <span id="gameProgressText" class="text-sky-200">第 1 / 10 題</span>
+          <span id="streakDisplay" class="text-orange-300">🔥 連勝 0</span>
+        </div>
+
+        <!-- 一般任務：火箭軌道 -->
+        <div id="rocketTrackBox" class="relative w-full h-10 bg-slate-900/80 rounded-full border-2 border-indigo-500/50 flex items-center px-3 overflow-hidden">
+          <div id="trackFill" class="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-indigo-600 to-sky-400/70 transition-all duration-500" style="width: 5%;"></div>
+          <div id="rocketIcon" class="relative z-10 text-2xl sm:text-3xl transition-all duration-500" style="left: 0%;">🚀</div>
+          <div class="ml-auto relative z-10 text-2xl">🎁</div>
+        </div>
+
+        <!-- 極速挑戰：燃料倒數條 -->
+        <div id="timerTrackBox" class="hidden space-y-1">
+          <div class="flex justify-between text-xs font-bold">
+            <span class="text-amber-300">⛽ 火箭燃料倒數</span>
+            <span id="timerText" class="text-white text-base">60 秒</span>
+          </div>
+          <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-slate-600">
+            <div id="timerBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-300" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 題目主卡片 -->
+      <div id="questionCard" class="space-card rounded-3xl p-5 sm:p-6 text-center space-y-4">
+        <div class="flex items-center justify-center flex-wrap gap-3 sm:gap-4 text-5xl sm:text-6xl font-black tracking-wide">
+          <span id="qNumA" class="text-sky-300">3</span>
+          <span class="text-amber-300">×</span>
+          <span id="qNumB" class="text-purple-300">4</span>
+          <span class="text-white">=</span>
+          <div id="answerBox" class="min-w-[96px] sm:min-w-[116px] h-[68px] sm:h-[78px] px-4 rounded-2xl bg-slate-900/90 border-4 border-sky-400 text-yellow-300 flex items-center justify-center shadow-inner">
+            ?
+          </div>
+        </div>
+
+        <!-- 回饋與小提示區域 -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 text-left space-y-2 border-2">
+          <div id="feedbackTitle" class="font-black text-lg sm:text-xl flex items-center gap-2"></div>
+          <div id="feedbackHint" class="text-base sm:text-lg font-medium"></div>
+          <!-- 星星點點陣列輔助理解 -->
+          <div id="dotsArrayBox" class="hidden flex-wrap justify-center gap-2 pt-2"></div>
+          <div id="nextBtnWrap" class="hidden pt-2 text-center">
+            <button onclick="nextQuestion()" class="game-btn bg-sky-500 hover:bg-sky-400 text-white font-black text-lg px-8 py-2.5 rounded-2xl border-2 border-sky-200">
+              我知道了，下一題 ➡️
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 螢幕觸控數字鍵盤 -->
+      <div id="keypadContainer" class="space-card rounded-3xl p-3 sm:p-4">
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <button onclick="pressKey('1')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">1</button>
+          <button onclick="pressKey('2')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">2</button>
+          <button onclick="pressKey('3')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">3</button>
+          <button onclick="pressKey('4')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">4</button>
+          <button onclick="pressKey('5')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">5</button>
+          <button onclick="pressKey('6')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">6</button>
+          <button onclick="pressKey('7')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">7</button>
+          <button onclick="pressKey('8')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">8</button>
+          <button onclick="pressKey('9')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">9</button>
+          <button onclick="pressBackspace()" class="keypad-clear rounded-2xl py-3 sm:py-4 text-xl sm:text-2xl font-black text-white">⌫ 清除</button>
+          <button onclick="pressKey('0')" class="keypad-btn rounded-2xl py-3 sm:py-4 text-2xl sm:text-3xl font-black text-white">0</button>
+          <button onclick="submitAnswer()" class="keypad-submit rounded-2xl py-3 sm:py-4 text-xl sm:text-2xl font-black text-white">🚀 發射</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 回合結算畫面 ==================== -->
+    <section id="view-result" class="hidden w-full max-w-lg mx-auto animate-pop">
+      <div class="space-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+        <div class="text-7xl animate-chest">🎁</div>
+        <h2 id="resultTitle" class="text-3xl sm:text-4xl font-black text-amber-300">任務大成功！</h2>
+        <p id="resultSubtitle" class="text-indigo-200 text-base sm:text-lg">你真是太厲害的太空小隊長！</p>
+
+        <!-- 成績統計 -->
+        <div class="grid grid-cols-3 gap-3 bg-slate-900/60 p-4 rounded-2xl border border-slate-700">
+          <div>
+            <div class="text-xs text-slate-300 font-bold">答對題數</div>
+            <div id="resCorrect" class="text-2xl sm:text-3xl font-black text-emerald-300 mt-1">10</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-300 font-bold">獲得星星</div>
+            <div id="resStars" class="text-2xl sm:text-3xl font-black text-amber-300 mt-1">+10</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-300 font-bold">最高連勝</div>
+            <div id="resStreak" class="text-2xl sm:text-3xl font-black text-orange-300 mt-1">5</div>
+          </div>
+        </div>
+
+        <!-- 新獲得徽章提示 -->
+        <div id="newBadgeBanner" class="hidden bg-gradient-to-r from-purple-700/80 to-indigo-700/80 border-2 border-amber-300 rounded-2xl p-4 space-y-1">
+          <div class="text-sm font-bold text-amber-300">🎉 獲得新太空徽章！</div>
+          <div id="newBadgeName" class="text-2xl font-black text-white"></div>
+        </div>
+
+        <!-- 按鈕群 -->
+        <div class="space-y-3 pt-2">
+          <button id="resRepairBtn" onclick="openRepairStation()" class="hidden w-full game-btn bg-rose-500 hover:bg-rose-400 text-white font-black text-lg py-3.5 rounded-2xl border-2 border-rose-300">
+            🔧 前往太空維修站（0 題）
+          </button>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="replayGame()" class="game-btn bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-lg py-3.5 rounded-2xl border-2 border-yellow-200">
+              🔄 再玩一次
+            </button>
+            <button onclick="goHome()" class="game-btn bg-indigo-600 hover:bg-indigo-500 text-white font-black text-lg py-3.5 rounded-2xl border-2 border-indigo-400">
+              🏠 回首頁
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 我的太空勳章館 ==================== -->
+    <section id="view-badges" class="hidden w-full space-y-5 animate-pop">
+      <div class="text-center">
+        <h2 class="text-3xl font-black text-emerald-300">🏆 我的太空勳章館</h2>
+        <p class="text-indigo-200 mt-1">努力闖關與練習，把全部徽章都點亮吧！</p>
+      </div>
+      <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <!-- JS 產生徽章卡片 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 輕量提示訊息框（取代 alert） -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 border-2 border-amber-400 text-amber-200 font-bold px-6 py-3 rounded-2xl shadow-2xl text-center"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. 資料定義與 LocalStorage 存檔管理
+     *************************************************************************/
+    const STORAGE_KEY = 'space_multiplication_save_v1';
+
+    // 冒險關卡定義
+    const STAGES = [
+      { id: 1, title: '第 1 關：起步星', desc: '2 與 5 的乘法', tables: [2, 5], icon: '🌙', badgeId: 'stage_1' },
+      { id: 2, title: '第 2 關：飛躍星', desc: '3 與 4 的乘法', tables: [3, 4], icon: '🪐', badgeId: 'stage_2' },
+      { id: 3, title: '第 3 關：探索星', desc: '6 與 7 的乘法', tables: [6, 7], icon: '☄️', badgeId: 'stage_3' },
+      { id: 4, title: '第 4 關：挑戰星', desc: '8 與 9 的乘法', tables: [8, 9], icon: '🌟', badgeId: 'stage_4' },
+      { id: 5, title: '第 5 關：大魔王星', desc: '2 ～ 9 全部混合', tables: [2, 3, 4, 5, 6, 7, 8, 9], icon: '👾', badgeId: 'stage_5' }
+    ];
+
+    // 徽章定義
+    const BADGES = [
+      { id: 'stage_1', name: '月球小尖兵', desc: '完成第 1 關', icon: '🌙' },
+      { id: 'stage_2', name: '土星領航員', desc: '完成第 2 關', icon: '🪐' },
+      { id: 'stage_3', name: '彗星探險家', desc: '完成第 3 關', icon: '☄️' },
+      { id: 'stage_4', name: '銀河神射手', desc: '完成第 4 關', icon: '🌟' },
+      { id: 'stage_5', name: '宇宙大魔王剋星', desc: '完成第 5 關', icon: '👑' },
+      { id: 'speed_hero', name: '光速閃電俠', desc: '極速挑戰答對 10 題以上', icon: '⚡' },
+      { id: 'streak_5', name: '連勝小火箭', desc: '單局連勝達到 5 題', icon: '🔥' },
+      { id: 'repair_master', name: '太空維修師', desc: '修好並清空維修站', icon: '🔧' }
+    ];
+
+    let saveData = loadSaveData();
+
+    function loadSaveData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return JSON.parse(raw);
+        }
+      } catch (e) {
+        console.warn('讀取存檔失敗，使用預設值', e);
+      }
+      return {
+        stars: 0,
+        unlockedStage: 1,
+        badges: [],
+        wrongList: [] // 儲存格式: ["3x4", "7x8"]
+      };
+    }
+
+    function persistSaveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+      } catch (e) {
+        console.warn('存檔失敗', e);
+      }
+      updateTopBar();
+    }
+
+    /*************************************************************************
+     * 2. Web Audio API 溫和音效合成（免外部音檔）
+     *************************************************************************/
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+      if (isMuted) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + delay + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+    }
+
+    function sfxClick() {
+      playTone(620, 0.06, 'triangle', 0.08);
+    }
+
+    function sfxCorrect() {
+      // 清脆愉悅叮咚雙音
+      playTone(523.25, 0.14, 'sine', 0.15, 0);
+      playTone(783.99, 0.25, 'sine', 0.15, 0.1);
+    }
+
+    function sfxWrong() {
+      // 溫和低沉咚咚聲
+      playTone(220, 0.15, 'triangle', 0.14, 0);
+      playTone(174, 0.22, 'triangle', 0.14, 0.12);
+    }
+
+    function sfxVictory() {
+      // 歡樂勝利小旋律
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, idx) => {
+        playTone(n, idx === 3 ? 0.45 : 0.16, 'sine', 0.15, idx * 0.12);
+      });
+    }
+
+    function toggleSound() {
+      isMuted = !isMuted;
+      document.getElementById('soundIcon').textContent = isMuted ? '🔇' : '🔊';
+      document.getElementById('soundText').textContent = isMuted ? '已靜音' : '音效開';
+      if (!isMuted) sfxClick();
+    }
+
+    /*************************************************************************
+     * 3. 遊戲狀態管理
+     *************************************************************************/
+    let gameState = {
+      source: 'adventure', // 'adventure' | 'practice' | 'repair'
+      stageId: null,
+      tables: [2, 5],
+      challengeMode: 'normal', // 'normal' | 'speed'
+      totalQuestions: 10,
+      currentIndex: 0,
+      correctCount: 0,
+      streak: 0,
+      maxStreak: 0,
+      sessionStars: 0,
+      sessionWrongKeys: [],
+      questionPool: [],
+      currentQ: null, // { a, b }
+      userInput: '',
+      attempt: 1, // 1 = 第一次機會, 2 = 提示後第二次機會
+      locked: false,
+      timerId: null,
+      timeLeft: 60
+    };
+
+    let selectedPracticeTables = new Set([2, 3, 5]);
+
+    /*************************************************************************
+     * 4. 畫面切換與初始化
+     *************************************************************************/
+    function createStarsBackground() {
+      const container = document.getElementById('starsBg');
+      for (let i = 0; i < 65; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1.5;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+        star.style.setProperty('--delay', `${Math.random() * 3}s`);
+        container.appendChild(star);
+      }
+    }
+
+    function updateTopBar() {
+      document.getElementById('totalStarsDisplay').textContent = saveData.stars;
+      document.getElementById('totalBadgesDisplay').textContent = saveData.badges.length;
+      document.getElementById('repairCountBadge').textContent = saveData.wrongList.length;
+      document.getElementById('homeAdventureProgress').textContent = `已解鎖：第 ${saveData.unlockedStage} / ${STAGES.length} 關`;
+    }
+
+    function openView(viewName) {
+      sfxClick();
+      stopTimer();
+      const views = ['home', 'adventure', 'practice', 'setup', 'game', 'result', 'badges'];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+      document.getElementById('homeBtn').classList.toggle('hidden', viewName === 'home');
+
+      if (viewName === 'adventure') renderStages();
+      if (viewName === 'practice') renderPracticeGrid();
+    }
+
+    function goHome() {
+      updateTopBar();
+      openView('home');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2400);
+    }
+
+    /*************************************************************************
+     * 5. 冒險闖關與自由練習渲染
+     *************************************************************************/
+    function renderStages() {
+      const grid = document.getElementById('stagesGrid');
+      grid.innerHTML = '';
+      STAGES.forEach(stage => {
+        const unlocked = stage.id <= saveData.unlockedStage;
+        const cleared = saveData.badges.includes(stage.badgeId);
+        const btn = document.createElement('button');
+        btn.className = `space-card rounded-3xl p-5 text-left transition flex flex-col gap-2 ${
+          unlocked
+            ? 'game-btn hover:border-amber-400 cursor-pointer'
+            : 'opacity-55 cursor-not-allowed grayscale'
+        }`;
+        if (unlocked) {
+          btn.onclick = () => selectStage(stage);
+        }
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-4xl">${unlocked ? stage.icon : '🔒'}</span>
+            ${cleared ? '<span class="text-xs font-black bg-emerald-500 text-white px-2.5 py-1 rounded-full">已過關 ⭐</span>' : ''}
+          </div>
+          <div class="font-black text-xl ${unlocked ? 'text-amber-300' : 'text-slate-300'}">${stage.title}</div>
+          <div class="text-sm text-indigo-100">${stage.desc}</div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectStage(stage) {
+      gameState.source = 'adventure';
+      gameState.stageId = stage.id;
+      gameState.tables = [...stage.tables];
+
+      document.getElementById('setupIcon').textContent = stage.icon;
+      document.getElementById('setupTitle').textContent = stage.title;
+      document.getElementById('setupDesc').textContent = `練習範圍：${stage.desc}`;
+      selectChallengeMode('normal');
+      selectQuestionCount(10);
+      openView('setup');
+    }
+
+    function renderPracticeGrid() {
+      const grid = document.getElementById('practiceNumbersGrid');
+      grid.innerHTML = '';
+      for (let n = 2; n <= 9; n++) {
+        const active = selectedPracticeTables.has(n);
+        const btn = document.createElement('button');
+        btn.className = `game-btn rounded-2xl py-4 text-3xl font-black border-2 transition ${
+          active
+            ? 'bg-sky-500 border-sky-200 text-white'
+            : 'bg-slate-800 border-slate-600 text-slate-300'
+        }`;
+        btn.textContent = n;
+        btn.onclick = () => {
+          sfxClick();
+          if (selectedPracticeTables.has(n)) {
+            selectedPracticeTables.delete(n);
+          } else {
+            selectedPracticeTables.add(n);
+          }
+          document.getElementById('practiceError').classList.add('hidden');
+          renderPracticeGrid();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function selectAllPractice(flag) {
+      sfxClick();
+      if (flag) {
+        selectedPracticeTables = new Set([2, 3, 4, 5, 6, 7, 8, 9]);
+      } else {
+        selectedPracticeTables.clear();
+      }
+      renderPracticeGrid();
+    }
+
+    function confirmPracticeSelection() {
+      if (selectedPracticeTables.size === 0) {
+        sfxWrong();
+        document.getElementById('practiceError').classList.remove('hidden');
+        return;
+      }
+      const arr = Array.from(selectedPracticeTables).sort((a, b) => a - b);
+      gameState.source = 'practice';
+      gameState.stageId = null;
+      gameState.tables = arr;
+
+      document.getElementById('setupIcon').textContent = '🎯';
+      document.getElementById('setupTitle').textContent = '自由練習區';
+      document.getElementById('setupDesc').textContent = `練習範圍：${arr.join('、')} 的乘法`;
+      selectChallengeMode('normal');
+      selectQuestionCount(10);
+      openView('setup');
+    }
+
+    function openRepairStation() {
+      if (saveData.wrongList.length === 0) {
+        sfxClick();
+        showToast('太棒了！目前太空維修站沒有壞掉的題目喔！');
+        return;
+      }
+      gameState.source = 'repair';
+      gameState.stageId = null;
+      gameState.challengeMode = 'normal';
+      gameState.totalQuestions = saveData.wrongList.length;
+      gameState.questionPool = saveData.wrongList.map(key => {
+        const [a, b] = key.split('x').map(Number);
+        return { a, b };
+      });
+      startGame(true);
+    }
+
+    function openBadgesView() {
+      const grid = document.getElementById('badgesGrid');
+      grid.innerHTML = '';
+      BADGES.forEach(badge => {
+        const owned = saveData.badges.includes(badge.id);
+        const card = document.createElement('div');
+        card.className = `space-card rounded-3xl p-4 text-center flex flex-col items-center gap-2 ${
+          owned ? 'border-amber-300/70 bg-indigo-900/70' : 'opacity-50 grayscale'
+        }`;
+        card.innerHTML = `
+          <div class="text-5xl">${owned ? badge.icon : '🔒'}</div>
+          <div class="font-black text-base sm:text-lg ${owned ? 'text-amber-300' : 'text-slate-300'}">${badge.name}</div>
+          <div class="text-xs text-indigo-100">${badge.desc}</div>
+        `;
+        grid.appendChild(card);
+      });
+      openView('badges');
+    }
+
+    /*************************************************************************
+     * 6. 任務設定與遊戲啟動
+     *************************************************************************/
+    function selectChallengeMode(mode) {
+      sfxClick();
+      gameState.challengeMode = mode;
+      const normalBtn = document.getElementById('modeNormalBtn');
+      const speedBtn = document.getElementById('modeSpeedBtn');
+      const qBox = document.getElementById('questionCountBox');
+
+      if (mode === 'normal') {
+        normalBtn.className = 'game-btn p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-600/30 text-left';
+        speedBtn.className = 'game-btn p-4 rounded-2xl border-2 border-slate-600 bg-slate-800/60 text-left';
+        qBox.classList.remove('hidden');
+      } else {
+        speedBtn.className = 'game-btn p-4 rounded-2xl border-2 border-amber-400 bg-amber-500/30 text-left';
+        normalBtn.className = 'game-btn p-4 rounded-2xl border-2 border-slate-600 bg-slate-800/60 text-left';
+        qBox.classList.add('hidden');
+      }
+    }
+
+    function selectQuestionCount(count) {
+      sfxClick();
+      gameState.totalQuestions = count;
+      document.querySelectorAll('.qcount-btn').forEach(btn => {
+        const val = Number(btn.dataset.qcount);
+        if (val === count) {
+          btn.className = 'qcount-btn game-btn py-3 rounded-2xl font-black text-lg border-2 border-amber-400 bg-amber-500/30 text-amber-200';
+        } else {
+          btn.className = 'qcount-btn game-btn py-3 rounded-2xl font-black text-lg border-2 border-slate-600 bg-slate-800 text-slate-200';
+        }
+      });
+    }
+
+    function generateRandomQuestion() {
+      const a = gameState.tables[Math.floor(Math.random() * gameState.tables.length)];
+      const b = Math.floor(Math.random() * 8) + 2; // 2 ~ 9
+      return { a, b };
+    }
+
+    function startGame(isRepair = false) {
+      gameState.currentIndex = 0;
+      gameState.correctCount = 0;
+      gameState.streak = 0;
+      gameState.maxStreak = 0;
+      gameState.sessionStars = 0;
+      gameState.sessionWrongKeys = [];
+      gameState.locked = false;
+
+      if (!isRepair) {
+        gameState.questionPool = [];
+        if (gameState.challengeMode === 'normal') {
+          for (let i = 0; i < gameState.totalQuestions; i++) {
+            gameState.questionPool.push(generateRandomQuestion());
+          }
+        }
+      }
+
+      // 切換軌道與計時條
+      const isSpeed = gameState.challengeMode === 'speed';
+      document.getElementById('rocketTrackBox').classList.toggle('hidden', isSpeed);
+      document.getElementById('timerTrackBox').classList.toggle('hidden', !isSpeed);
+      document.getElementById('gameModeLabel').textContent =
+        isRepair ? '🔧 太空維修站' : (isSpeed ? '⚡ 極速挑戰' : '🌟 一般任務');
+
+      openView('game');
+
+      if (isSpeed) {
+        gameState.timeLeft = 60;
+        updateTimerUI();
+        gameState.timerId = setInterval(() => {
+          gameState.timeLeft--;
+          updateTimerUI();
+          if (gameState.timeLeft <= 0) {
+            stopTimer();
+            finishGame();
+          }
+        }, 1000);
+      }
+
+      loadCurrentQuestion();
+    }
+
+    function stopTimer() {
+      if (gameState.timerId) {
+        clearInterval(gameState.timerId);
+        gameState.timerId = null;
+      }
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerText').textContent = `${gameState.timeLeft} 秒`;
+      const pct = Math.max(0, (gameState.timeLeft / 60) * 100);
+      document.getElementById('timerBar').style.width = `${pct}%`;
+    }
+
+    function loadCurrentQuestion() {
+      if (gameState.challengeMode === 'speed') {
+        gameState.currentQ = generateRandomQuestion();
+        document.getElementById('gameProgressText').textContent = `已答對 ${gameState.correctCount} 題`;
+      } else {
+        if (gameState.currentIndex >= gameState.questionPool.length) {
+          finishGame();
+          return;
+        }
+        gameState.currentQ = gameState.questionPool[gameState.currentIndex];
+        document.getElementById('gameProgressText').textContent = `第 ${gameState.currentIndex + 1} / ${gameState.questionPool.length} 題`;
+
+        const pct = (gameState.currentIndex / gameState.questionPool.length) * 100;
+        document.getElementById('trackFill').style.width = `${Math.max(5, pct)}%`;
+        document.getElementById('rocketIcon').style.left = `${Math.min(82, pct * 0.82)}%`;
+      }
+
+      gameState.userInput = '';
+      gameState.attempt = 1;
+      gameState.locked = false;
+
+      document.getElementById('qNumA').textContent = gameState.currentQ.a;
+      document.getElementById('qNumB').textContent = gameState.currentQ.b;
+      document.getElementById('answerBox').textContent = '?';
+      document.getElementById('answerBox').className =
+        'min-w-[96px] sm:min-w-[116px] h-[68px] sm:h-[78px] px-4 rounded-2xl bg-slate-900/90 border-4 border-sky-400 text-yellow-300 flex items-center justify-center shadow-inner';
+      document.getElementById('feedbackBox').classList.add('hidden');
+      document.getElementById('nextBtnWrap').classList.add('hidden');
+      document.getElementById('dotsArrayBox').classList.add('hidden');
+      document.getElementById('streakDisplay').textContent = `🔥 連勝 ${gameState.streak}`;
+    }
+
+    /*************************************************************************
+     * 7. 輸入與答題邏輯（含小提示與星星陣列）
+     *************************************************************************/
+    function pressKey(numStr) {
+      if (gameState.locked) return;
+      if (gameState.userInput.length >= 2) return; // 九九乘法最大 81 (兩位數)
+      sfxClick();
+      gameState.userInput += numStr;
+      document.getElementById('answerBox').textContent = gameState.userInput;
+    }
+
+    function pressBackspace() {
+      if (gameState.locked) return;
+      sfxClick();
+      gameState.userInput = gameState.userInput.slice(0, -1);
+      document.getElementById('answerBox').textContent = gameState.userInput || '?';
+    }
+
+    function submitAnswer() {
+      if (gameState.locked) return;
+      if (gameState.userInput === '') {
+        showToast('請先輸入數字再發射喔！');
+        return;
+      }
+
+      const { a, b } = gameState.currentQ;
+      const correctAns = a * b;
+      const userAns = Number(gameState.userInput);
+      const qKey = `${a}x${b}`;
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackHint = document.getElementById('feedbackHint');
+      const dotsBox = document.getElementById('dotsArrayBox');
+
+      if (userAns === correctAns) {
+        // 答對了！
+        sfxCorrect();
+        gameState.locked = true;
+        gameState.correctCount++;
+        gameState.streak++;
+        if (gameState.streak > gameState.maxStreak) gameState.maxStreak = gameState.streak;
+
+        // 星星獎勵
+        const gained = gameState.attempt === 1 ? 1 : 1;
+        gameState.sessionStars += gained;
+        saveData.stars += gained;
+
+        // 若是維修站模式，答對就修好移除
+        if (gameState.source === 'repair') {
+          saveData.wrongList = saveData.wrongList.filter(k => k !== qKey);
+        }
+        persistSaveData();
+
+        document.getElementById('answerBox').className =
+          'min-w-[96px] sm:min-w-[116px] h-[68px] sm:h-[78px] px-4 rounded-2xl bg-emerald-900/90 border-4 border-emerald-400 text-emerald-200 flex items-center justify-center animate-pop';
+        document.getElementById('streakDisplay').textContent = `🔥 連勝 ${gameState.streak}`;
+
+        feedbackBox.className = 'rounded-2xl p-4 text-center space-y-1 border-2 border-emerald-400 bg-emerald-900/40 text-emerald-200';
+        feedbackTitle.textContent = '🎉 答對了！火箭加速前進！';
+        feedbackHint.textContent = `${a} × ${b} = ${correctAns}`;
+        dotsBox.classList.add('hidden');
+        feedbackBox.classList.remove('hidden');
+
+        // 短暫停留後自動下一題
+        setTimeout(() => {
+          gameState.currentIndex++;
+          loadCurrentQuestion();
+        }, 700);
+      } else {
+        // 答錯了！
+        sfxWrong();
+        gameState.streak = 0;
+        document.getElementById('streakDisplay').textContent = `🔥 連勝 0`;
+
+        const card = document.getElementById('questionCard');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+
+        // 自動加入太空維修站（避免重複）
+        if (!saveData.wrongList.includes(qKey)) {
+          saveData.wrongList.push(qKey);
+          persistSaveData();
+        }
+        if (!gameState.sessionWrongKeys.includes(qKey)) {
+          gameState.sessionWrongKeys.push(qKey);
+        }
+
+        if (gameState.attempt === 1) {
+          // 第一次答錯：給小提示與星星陣列，讓學生再試一次
+          gameState.attempt = 2;
+          gameState.userInput = '';
+          document.getElementById('answerBox').textContent = '?';
+
+          const additionText = Array(b).fill(a).join(' + ');
+          feedbackBox.className = 'rounded-2xl p-4 text-left space-y-2 border-2 border-amber-400 bg-amber-900/40 text-amber-100';
+          feedbackTitle.textContent = '💡 差一點點喔！再試一次！';
+          feedbackHint.textContent = `${a} × ${b} 就是「${b} 個 ${a} 加起來」：${additionText}`;
+
+          // 產生星星陣列圖形（每組 a 顆，共 b 組）
+          dotsBox.innerHTML = '';
+          for (let g = 0; g < b; g++) {
+            const group = document.createElement('div');
+            group.className = 'bg-slate-900/60 border border-amber-300/40 rounded-xl px-2 py-1 text-xs sm:text-sm tracking-tighter';
+            group.textContent = '⭐'.repeat(a);
+            dotsBox.appendChild(group);
+          }
+          dotsBox.classList.remove('hidden');
+          dotsBox.classList.add('flex');
+          feedbackBox.classList.remove('hidden');
+        } else {
+          // 第二次仍答錯：溫柔公布答案
+          gameState.locked = true;
+          feedbackBox.className = 'rounded-2xl p-4 text-center space-y-2 border-2 border-rose-400 bg-rose-900/40 text-rose-100';
+          feedbackTitle.textContent = '沒關係，這題先記下來！';
+          feedbackHint.innerHTML = `正確答案是：<span class="text-2xl font-black text-yellow-300">${a} × ${b} = ${correctAns}</span>`;
+          dotsBox.classList.add('hidden');
+          document.getElementById('nextBtnWrap').classList.remove('hidden');
+          feedbackBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    function nextQuestion() {
+      sfxClick();
+      gameState.currentIndex++;
+      loadCurrentQuestion();
+    }
+
+    // 支援電腦實體鍵盤操作
+    document.addEventListener('keydown', (e) => {
+      const gameViewVisible = !document.getElementById('view-game').classList.contains('hidden');
+      if (!gameViewVisible) return;
+
+      if (e.key >= '0' && e.key <= '9') {
+        pressKey(e.key);
+      } else if (e.key === 'Backspace') {
+        pressBackspace();
+      } else if (e.key === 'Enter') {
+        if (gameState.locked && !document.getElementById('nextBtnWrap').classList.contains('hidden')) {
+          nextQuestion();
+        } else {
+          submitAnswer();
+        }
+      }
+    });
+
+    /*************************************************************************
+     * 8. 回合結算與慶祝動畫
+     *************************************************************************/
+    function launchConfetti() {
+      const emojis = ['⭐', '✨', '🎉', '🚀', '💎'];
+      for (let i = 0; i < 32; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.fontSize = `${Math.random() * 18 + 18}px`;
+        el.style.animationDuration = `${Math.random() * 2 + 2}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+
+    function grantBadge(badgeId) {
+      if (!saveData.badges.includes(badgeId)) {
+        saveData.badges.push(badgeId);
+        return BADGES.find(b => b.id === badgeId);
+      }
+      return null;
+    }
+
+    function finishGame() {
+      stopTimer();
+      sfxVictory();
+      launchConfetti();
+
+      let newlyEarned = null;
+
+      // 檢查關卡解鎖與徽章
+      if (gameState.source === 'adventure' && gameState.stageId) {
+        const stage = STAGES.find(s => s.id === gameState.stageId);
+        if (stage) {
+          newlyEarned = grantBadge(stage.badgeId) || newlyEarned;
+        }
+        if (gameState.stageId >= saveData.unlockedStage && saveData.unlockedStage < STAGES.length) {
+          saveData.unlockedStage = gameState.stageId + 1;
+        }
+      }
+
+      if (gameState.challengeMode === 'speed' && gameState.correctCount >= 10) {
+        newlyEarned = grantBadge('speed_hero') || newlyEarned;
+      }
+
+      if (gameState.maxStreak >= 5) {
+        newlyEarned = grantBadge('streak_5') || newlyEarned;
+      }
+
+      if (gameState.source === 'repair' && saveData.wrongList.length === 0) {
+        newlyEarned = grantBadge('repair_master') || newlyEarned;
+      }
+
+      persistSaveData();
+
+      document.getElementById('resCorrect').textContent = gameState.correctCount;
+      document.getElementById('resStars').textContent = `+${gameState.sessionStars}`;
+      document.getElementById('resStreak').textContent = gameState.maxStreak;
+
+      const banner = document.getElementById('newBadgeBanner');
+      if (newlyEarned) {
+        document.getElementById('newBadgeName').textContent = `${newlyEarned.icon} ${newlyEarned.name}`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const repairBtn = document.getElementById('resRepairBtn');
+      if (saveData.wrongList.length > 0) {
+        repairBtn.textContent = `🔧 前往太空維修站（${saveData.wrongList.length} 題）`;
+        repairBtn.classList.remove('hidden');
+      } else {
+        repairBtn.classList.add('hidden');
+      }
+
+      openView('result');
+    }
+
+    function replayGame() {
+      if (gameState.source === 'repair') {
+        openRepairStation();
+      } else {
+        startGame(false);
+      }
+    }
+
+    // 啟動初始化
+    createStarsBackground();
+    updateTopBar();
+  </script>
+</body>
+</html>
