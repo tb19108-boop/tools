@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>班級教學小工具箱</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: #f0f7ff;
+      color: #333;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px 10px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #1e40af;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #555;
+      font-size: 1.05rem;
+    }
+
+    /* 分類標題 */
+    .category-title {
+      font-size: 1.25rem;
+      color: #1e3a8a;
+      margin: 25px 0 12px 5px;
+      padding-left: 10px;
+      border-left: 5px solid #3b82f6;
+    }
+
+    /* 卡片網格排版 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    /* 工具卡片按鈕 */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card:hover, .card:active {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.18);
+      border-color: #3b82f6;
+    }
+
+    .icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #1f2937;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🎒 班級教學小工具箱</h1>
+      <p>點選下方卡片就能直接開始使用喔！</p>
+    </header>
+
+    <!-- 分類一：班級經營 -->
+    <h2 class="category-title">班級經營與課堂互動</h2>
+    <div class="grid">
+      <!-- ▼ 複製這段 <a class="card">...</a> 就能新增一個工具 -->
+      <a href="timer.html" class="card">
+        <div class="icon">⏱️</div>
+        <div class="card-title">課堂計時器</div>
+        <div class="card-desc">分組討論、寫考卷倒數</div>
+      </a>
+
+      <a href="picker.html" class="card">
+        <div class="icon">🎲</div>
+        <div class="card-title">隨機抽籤器</div>
+        <div class="card-desc">公平抽取座號回答問題</div>
+      </a>
+    </div>
+
+    <!-- 分類二：學科練習 -->
+    <h2 class="category-title">學科互動與複習遊戲</h2>
+    <div class="grid">
+      <a href="math-quiz.html" class="card">
+        <div class="icon">🧮</div>
+        <div class="card-title">數學小測驗</div>
+        <div class="card-desc">九九乘法與四則運算</div>
+      </a>
+
+      <a href="chinese-game.html" class="card">
+        <div class="icon">📖</div>
+        <div class="card-title">國語造詞轉盤</div>
+        <div class="card-desc">生字複習與造詞挑戰</div>
+      </a>
+    </div>
+
+    <footer>
+      <p>點擊右上角可加入瀏覽器書籤，方便下次開啟</p>
+    </footer>
+  </div>
+
+</body>
+</html>
